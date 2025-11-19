@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة حب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --pink-300: #f9a8d4;
+            --purple-300: #d8b4fe;
+            --indigo-300: #a5b4fc;
+            --orange-300: #fdba74;
+            --rose-300: #fda4af;
+            --pink-400: #f472b6;
+            --cyan-300: #67e8f9;
+            --blue-300: #93c5fd;
+            --indigo-400: #818cf8;
+            --emerald-300: #6ee7b7;
+            --teal-300: #5eead4;
+            --amber-300: #fcd34d;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--pink-300), var(--purple-300), var(--indigo-300));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            transition: background 0.7s ease;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Floating hearts animation */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.2);
+            animation: float linear infinite;
+        }
+
+        /* Title section */
+        .title-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fade-in 0.8s ease-out;
+        }
+
+        .title-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .title-section h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .title-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.125rem;
+        }
+
+        /* Main card */
+        .main-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            padding: 1.5rem;
+            animation: scale-in 0.8s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (min-width: 768px) {
+            .main-card {
+                padding: 2.5rem;
+            }
+        }
+
+        .card-content {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 1024px) {
+            .card-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Image section */
+        .image-section {
+            position: relative;
+        }
+
+        .image-container {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .text-overlay {
+            position: absolute;
+            top: 32%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 52%;
+            height: 28%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .text-content {
+            text-align: center;
+            color: #374151;
+            font-weight: bold;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            padding: 0 0.5rem;
+            font-size: clamp(0.6rem, 2.5vw, 1rem);
+            width: 100%;
+            word-break: break-word;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #fbbf24;
+            animation: spin-slow 8s linear infinite;
+        }
+
+        .sparkle-1 {
+            top: -1rem;
+            right: -1rem;
+            width: 3rem;
+            height: 3rem;
+            font-size: 3rem;
+        }
+
+        .sparkle-2 {
+            bottom: -1rem;
+            left: -1rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            font-size: 2.5rem;
+            animation-delay: 1s;
+        }
+
+        /* Controls section */
+        .controls-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .control-label {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .heart-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #ec4899;
+        }
+
+        .sparkle-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #a855f7;
+        }
+
+        .textarea {
+            min-height: 120px;
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            resize: none;
+            text-align: right;
+            direction: rtl;
+            font-family: inherit;
+        }
+
+        .textarea:focus {
+            outline: none;
+            border-color: #ec4899;
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+        }
+
+        /* Color selector */
+        .gradients-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .gradients-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .gradient-btn {
+            height: 4rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .gradient-btn.active {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: scale(1.1);
+            outline: 4px solid white;
+        }
+
+        /* Download hint */
+        .download-hint {
+            background: linear-gradient(to right, #fdf2f8, #faf5ff);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            border: 1px solid #fbcfe8;
+        }
+
+        .download-hint p {
+            font-size: 0.875rem;
+            color: #374151;
+            text-align: center;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes scale-in {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container">
+        <!-- Title -->
+        <div class="title-section">
+            <h1>
+                <i class="fas fa-heart heart-icon animate-pulse"></i>
+                بطاقة حب
+                <i class="fas fa-heart heart-icon animate-pulse"></i>
+            </h1>
+            <p>اكتب كلماتك الجميلة هنا 💝</p>
+        </div>
+
+        <!-- Main Card -->
+        <div class="main-card">
+            <div class="card-content">
+                <!-- Image Section -->
+                <div class="image-section">
+                    <div class="image-container">
+                        <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/user_69158c3bc69652e061698649/3de96865a_7664a635-f1ee-437f-bb08-3ee8cc16febf_removalai_preview.png" alt="Cute character">
+                        <!-- Text overlay on the white paper -->
+                        <div class="text-overlay">
+                            <div class="text-content" id="textContent">أنتِ نور حياتي
+💖
+وسر سعادتي</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sparkles decoration -->
+                    <i class="fas fa-star sparkle sparkle-1"></i>
+                    <i class="fas fa-star sparkle sparkle-2"></i>
+                </div>
+
+                <!-- Controls Section -->
+                <div class="controls-section">
+                    <!-- Text Editor -->
+                    <div class="control-group">
+                        <label class="control-label">
+                            <i class="fas fa-heart heart-icon"></i>
+                            كلماتك الجميلة
+                        </label>
+                        <textarea class="textarea" id="loveText" placeholder="اكتب كلمات الحب هنا..." dir="rtl">أنتِ نور حياتي
+💖
+وسر سعادتي</textarea>
+                    </div>
+
+                    <!-- Color Selector -->
+                    <div class="control-group">
+                        <label class="control-label">
+                            <i class="fas fa-star sparkle-icon"></i>
+                            اختر لون الخلفية
+                        </label>
+                        <div class="gradients-container" id="gradientsContainer">
+                            <!-- Gradients will be added by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Download hint -->
+                    <div class="download-hint">
+                        <p>💡 يمكنك أخذ لقطة شاشة للصورة ومشاركتها!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // البيانات
+        const gradients = [
+            { 
+                name: 'رومانسي', 
+                colors: ['#f9a8d4', '#d8b4fe', '#a5b4fc'] 
+            },
+            { 
+                name: 'غروب', 
+                colors: ['#fdba74', '#fda4af', '#f472b6'] 
+            },
+            { 
+                name: 'سماوي', 
+                colors: ['#67e8f9', '#93c5fd', '#818cf8'] 
+            },
+            { 
+                name: 'ربيعي', 
+                colors: ['#6ee7b7', '#5eead4', '#67e8f9'] 
+            },
+            { 
+                name: 'ذهبي', 
+                colors: ['#fcd34d', '#fdba74', '#fda4af'] 
+            },
+        ];
+
+        // العناصر
+        const heartsContainer = document.getElementById('heartsContainer');
+        const textContent = document.getElementById('textContent');
+        const loveText = document.getElementById('loveText');
+        const gradientsContainer = document.getElementById('gradientsContainer');
+        const body = document.body;
+
+        // إنشاء القلوب العائمة
+        function createFloatingHearts() {
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('i');
+                heart.className = 'fas fa-heart heart';
+                
+                const size = 20 + Math.random() * 30;
+                heart.style.fontSize = `${size}px`;
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.animationDuration = `${10 + Math.random() * 10}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // تحديث النص على الصورة
+        function updateTextContent() {
+            textContent.textContent = loveText.value;
+        }
+
+        // إنشاء أزرار التدرجات اللونية
+        function createGradientButtons() {
+            gradients.forEach((gradient, index) => {
+                const button = document.createElement('button');
+                button.className = 'gradient-btn';
+                if (index === 0) button.classList.add('active');
+                button.title = gradient.name;
+                
+                // تعيين التدرج اللوني للخلفية
+                button.style.background = `linear-gradient(135deg, ${gradient.colors[0]}, ${gradient.colors[1]}, ${gradient.colors[2]})`;
+                
+                button.addEventListener('click', () => {
+                    // إزالة الفئة النشطة من جميع الأزرار
+                    document.querySelectorAll('.gradient-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // إضافة الفئة النشطة للزر المحدد
+                    button.classList.add('active');
+                    
+                    // تحديث خلفية الصفحة
+                    updateBodyBackground(gradient.colors);
+                });
+                
+                gradientsContainer.appendChild(button);
+            });
+        }
+
+        // تحديث خلفية الصفحة
+        function updateBodyBackground(colors) {
+            body.style.background = `linear-gradient(135deg, ${colors[0]}, ${colors[1]}, ${colors[2]})`;
+        }
+
+        // تهيئة التطبيق
+        function init() {
+            createFloatingHearts();
+            createGradientButtons();
+            
+            // إضافة مستمع الحدث لحقل النص
+            loveText.addEventListener('input', updateTextContent);
+            
+            // تحديث النص عند التحميل
+            updateTextContent();
+        }
+
+        // تشغيل التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
